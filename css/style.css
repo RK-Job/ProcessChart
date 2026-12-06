@@ -590,25 +590,46 @@ textarea:focus {
   position: absolute;
   top: 4px;
   height: calc(var(--row-height) - 8px);
-  border-radius: 4px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-  display: flex;
-  align-items: center;
-  overflow: hidden;
   cursor: grab;
 }
 .gantt-bar:active {
   cursor: grabbing;
 }
 
+.gantt-bar-line {
+  position: absolute;
+  left: 0;
+  right: 7px;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.gantt-bar-arrow {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid;
+  pointer-events: none;
+}
+
 .gantt-bar-label {
-  color: #fff;
+  position: absolute;
+  left: 1px;
+  bottom: calc(50% + 4px);
   font-size: 11px;
-  padding: 0 6px;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  max-width: 100%;
   pointer-events: none;
 }
 

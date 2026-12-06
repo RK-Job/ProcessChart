@@ -427,13 +427,23 @@
     barEl.className = 'gantt-bar';
     barEl.style.left = (startOffset * CELL_WIDTH) + 'px';
     barEl.style.width = ((endOffset - startOffset + 1) * CELL_WIDTH - 2) + 'px';
-    barEl.style.backgroundColor = bar.color;
     barEl.dataset.barId = bar.id;
     barEl.title = bar.label || '';
+
+    var lineEl = document.createElement('span');
+    lineEl.className = 'gantt-bar-line';
+    lineEl.style.backgroundColor = bar.color;
+    barEl.appendChild(lineEl);
+
+    var arrowEl = document.createElement('span');
+    arrowEl.className = 'gantt-bar-arrow';
+    arrowEl.style.borderLeftColor = bar.color;
+    barEl.appendChild(arrowEl);
 
     var labelSpan = document.createElement('span');
     labelSpan.className = 'gantt-bar-label';
     labelSpan.textContent = bar.label || '';
+    labelSpan.style.color = bar.color;
     barEl.appendChild(labelSpan);
 
     var leftHandle = document.createElement('span');
