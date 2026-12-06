@@ -865,7 +865,7 @@
     for (var y = currentYear - 5; y <= currentYear + 10; y++) {
       var opt = document.createElement('option');
       opt.value = String(y);
-      opt.textContent = y + '年';
+      opt.textContent = String(y);
       selectEl.appendChild(opt);
     }
   }
@@ -875,7 +875,7 @@
     for (var m = 1; m <= 12; m++) {
       var opt = document.createElement('option');
       opt.value = String(m);
-      opt.textContent = m + '月';
+      opt.textContent = String(m);
       selectEl.appendChild(opt);
     }
   }
@@ -887,7 +887,7 @@
     for (var d = 1; d <= dim; d++) {
       var opt = document.createElement('option');
       opt.value = String(d);
-      opt.textContent = d + '日';
+      opt.textContent = String(d);
       selectEl.appendChild(opt);
     }
     selectEl.value = String(clamp(prevValue, 1, dim));

@@ -146,8 +146,9 @@ textarea:focus {
   border-color: var(--color-primary);
 }
 
+#project-info .date-range-field,
 .date-range-field {
-  flex: 1 1 380px;
+  flex: 0 0 auto;
 }
 .date-range-picker {
   display: flex;
@@ -161,7 +162,11 @@ textarea:focus {
   gap: 4px;
 }
 .date-picker select {
-  min-width: 0;
+  flex: 0 0 auto;
+  min-width: 2.6em;
+}
+.date-picker select:first-child {
+  min-width: 3.8em;
 }
 .date-picker span,
 .date-range-sep {
@@ -302,9 +307,9 @@ textarea:focus {
   color: var(--color-text-muted);
 }
 
-.field input,
-.field select,
-.field textarea {
+.field > input,
+.field > select,
+.field > textarea {
   width: 100%;
 }
 
